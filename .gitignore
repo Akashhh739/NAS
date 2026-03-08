@@ -1,0 +1,10 @@
+node_modules/
+.env
+.env.txt
+nas.db
+ngrok.exe
+ngrok.zip
+.DS_Store
+storage/
+run-hidden.vbs
+GIT.txt

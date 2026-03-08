@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NAS Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-gray-50 text-gray-900 font-sans h-screen flex flex-col antialiased">
+
+  <!-- LOGIN SCREEN -->
+  <div id="login-container" class="flex-1 flex items-center justify-center hidden">
+    <div class="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md border border-gray-100">
+      <div class="text-center mb-6">
+        <div class="h-16 w-16 bg-brand-100 text-brand-600 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i class="fa-solid fa-server text-3xl"></i>
+        </div>
+        <h1 class="text-2xl font-bold text-gray-800">StorageHub</h1>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex border-b border-gray-200 mb-6">
+        <button id="tab-pod-login" class="flex-1 py-2 text-brand-600 border-b-2 border-brand-600 font-semibold transition-colors">Pod Login</button>
+        <button id="tab-pod-create" class="flex-1 py-2 text-gray-500 hover:text-gray-700 font-medium transition-colors">Create Pod</button>
+        <button id="tab-admin" class="flex-1 py-2 text-gray-500 hover:text-gray-700 font-medium transition-colors">Admin</button>
+      </div>
+
+      <!-- Pod Login Form -->
+      <form id="pod-login-form" class="space-y-5">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Pod Name</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400"><i class="fa-solid fa-cube"></i></div>
+            <input type="text" id="pod-login-name" class="pl-10 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-colors" placeholder="my-storage" required>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400"><i class="fa-solid fa-lock"></i></div>
+            <input type="password" id="pod-login-pass" class="pl-10 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-colors" placeholder="••••••••" required>
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-semibold py-2.5 px-4 rounded-lg shadow-md transition-transform transform hover:scale-[1.02] flex items-center justify-center gap-2">
+          <span>Access Pod</span><i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+
+      <!-- Pod Create Form -->
+      <form id="pod-create-form" class="space-y-5 hidden">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">New Pod Name</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400"><i class="fa-solid fa-plus"></i></div>
+            <input type="text" id="pod-create-name" class="pl-10 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-colors" placeholder="family-photos" required>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400"><i class="fa-solid fa-key"></i></div>
+            <input type="password" id="pod-create-pass" class="pl-10 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-colors" required>
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-green-600 hover:bg-green-500 text-white font-semibold py-2.5 px-4 rounded-lg shadow-md transition-transform transform hover:scale-[1.02] flex items-center justify-center gap-2">
+          <span>Create & Login</span><i class="fa-solid fa-check"></i>
+        </button>
+      </form>
+
+      <!-- Admin form -->
+      <form id="admin-login-form" class="space-y-5 hidden">
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Admin Username</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400"><i class="fa-solid fa-user-shield"></i></div>
+            <input type="text" id="admin-username" class="pl-10 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-colors" placeholder="admin" required>
+          </div>
+        </div>
+        <div>
+          <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400"><i class="fa-solid fa-lock"></i></div>
+            <input type="password" id="admin-password" class="pl-10 w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-brand-500 outline-none transition-colors" required>
+          </div>
+        </div>
+        <button type="submit" class="w-full bg-gray-800 hover:bg-gray-700 text-white font-semibold py-2.5 px-4 rounded-lg shadow-md transition-transform transform hover:scale-[1.02] flex items-center justify-center gap-2">
+          <span>Admin Login</span><i class="fa-solid fa-lock-open"></i>
+        </button>
+      </form>
+
+      <div id="login-error" class="hidden mt-4 text-red-500 text-sm text-center font-medium bg-red-50 py-2 rounded-lg"></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD OVERVIEW -->
+  <div id="app-container" class="hidden flex-1 flex flex-col h-screen overflow-hidden">
+    
+    <!-- Navbar -->
+    <header class="bg-white border-b border-gray-200 shadow-sm z-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between h-16">
+          <div class="flex items-center gap-3">
+            <div class="h-10 w-10 bg-brand-600 text-white rounded-lg flex items-center justify-center">
+              <i class="fa-solid fa-server text-xl"></i>
+            </div>
+            <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-brand-600 to-brand-900">StorageHub</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2 text-sm text-gray-600 bg-gray-100 py-1.5 px-3 rounded-full">
+              <i id="user-icon" class="fa-solid fa-circle-user text-brand-600"></i>
+              <span id="current-user" class="font-medium">User</span>
+            </div>
+            <button id="admin-panel-btn" class="hidden text-gray-500 hover:text-brand-600 transition-colors tooltip" title="Admin Panel">
+              <i class="fa-solid fa-users-gear text-lg"></i>
+            </button>
+            <button id="logout-btn" class="text-gray-500 hover:text-red-600 transition-colors tooltip" title="Logout">
+              <i class="fa-solid fa-arrow-right-from-bracket text-lg"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 overflow-y-auto bg-gray-50 p-4 sm:p-6 lg:p-8">
+      <div class="max-w-7xl mx-auto space-y-6">
+        
+        <!-- Stats Row -->
+        <div id="stats-cards" class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+          <!-- Storage Card -->
+          <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-gray-500 text-sm font-semibold uppercase tracking-wider">Overall Storage</h2>
+              <div class="p-2 bg-blue-50 text-blue-600 rounded-lg"><i class="fa-solid fa-hard-drive"></i></div>
+            </div>
+            <div class="mb-2 flex justify-between items-baseline">
+              <span class="text-3xl font-bold text-gray-900" id="storage-used">--</span>
+              <span class="text-sm font-medium text-gray-500" id="storage-total">/ --</span>
+            </div>
+            <div class="w-full bg-gray-100 rounded-full h-2.5 mb-1 overflow-hidden">
+              <div id="storage-bar" class="bg-blue-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-xs text-gray-500 text-right mt-1" id="storage-percent">--% Used</p>
+          </div>
+
+          <!-- CPU Card -->
+          <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-gray-500 text-sm font-semibold uppercase tracking-wider">CPU Load</h2>
+              <div class="p-2 bg-purple-50 text-purple-600 rounded-lg"><i class="fa-solid fa-microchip"></i></div>
+            </div>
+            <div class="text-3xl font-bold text-gray-900 mb-2 mt-4" id="cpu-load">--%</div>
+            <div class="w-full bg-gray-100 rounded-full h-2.5 mb-1 overflow-hidden">
+              <div id="cpu-bar" class="bg-purple-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Memory Card -->
+          <div class="bg-white rounded-xl shadow-sm border border-gray-100 p-5 hover:shadow-md transition-shadow">
+            <div class="flex items-center justify-between mb-4">
+              <h2 class="text-gray-500 text-sm font-semibold uppercase tracking-wider">Memory Usage</h2>
+              <div class="p-2 bg-green-50 text-green-600 rounded-lg"><i class="fa-solid fa-memory"></i></div>
+            </div>
+            <div class="mb-2 flex justify-between items-baseline">
+              <span class="text-3xl font-bold text-gray-900" id="ram-used">--</span>
+              <span class="text-sm font-medium text-gray-500" id="ram-total">/ --</span>
+            </div>
+            <div class="w-full bg-gray-100 rounded-full h-2.5 mb-1 overflow-hidden">
+              <div id="ram-bar" class="bg-green-500 h-2.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <p class="text-xs text-gray-500 text-right mt-1" id="ram-percent">--% Used</p>
+          </div>
+        </div>
+
+        <!-- Disks Breakdown Table -->
+        <div id="disks-section" class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+          <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50">
+            <h3 class="font-semibold text-gray-800">Physical Disks</h3>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-white text-gray-500 uppercase text-xs">
+                <tr>
+                  <th class="px-6 py-3 font-medium">Mount / FS</th>
+                  <th class="px-6 py-3 font-medium">Type</th>
+                  <th class="px-6 py-3 font-medium text-right">Size</th>
+                  <th class="px-6 py-3 font-medium">Usage</th>
+                </tr>
+              </thead>
+              <tbody id="disks-table-body" class="divide-y divide-gray-100">
+                <tr><td colspan="4" class="px-6 py-4 text-center text-gray-400">Loading disk information...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- File Manager Section -->
+        <div id="file-manager-section" class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden flex flex-col relative" style="min-height: 500px">
+          <!-- Drop Overlay -->
+          <div id="drop-overlay" class="absolute inset-0 bg-brand-50/95 z-50 hidden flex-col items-center justify-center border-4 border-dashed border-brand-500 rounded-xl transition-all backdrop-blur-sm">
+            <i class="fa-solid fa-cloud-arrow-up text-6xl text-brand-500 mb-4 animate-bounce"></i>
+            <h3 class="text-2xl font-bold text-brand-700">Drop files to upload</h3>
+            <p class="text-brand-600 mt-2">Uploading to <span id="drop-path-label" class="font-bold">/</span></p>
+          </div>
+
+          <div class="px-6 py-4 border-b border-gray-100 bg-gray-50/50 flex justify-between items-center z-10">
+            <h3 class="font-semibold text-gray-800 flex items-center gap-2">
+              <i class="fa-solid fa-folder-open text-brand-500"></i>
+              File Repository
+            </h3>
+            
+            <div class="flex gap-3">
+              <button id="new-folder-btn" class="text-gray-500 hover:text-brand-600 bg-white border border-gray-200 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors shadow-sm focus:ring-2 focus:ring-brand-500 outline-none flex items-center gap-2">
+                <i class="fa-solid fa-folder-plus"></i> New Folder
+              </button>
+              <button id="refresh-files-btn" class="text-gray-500 hover:text-brand-600 bg-white border border-gray-200 px-3 py-1.5 rounded-lg text-sm font-medium transition-colors shadow-sm focus:ring-2 focus:ring-brand-500 outline-none flex items-center gap-2">
+                <i class="fa-solid fa-rotate-right"></i> Refresh
+              </button>
+              
+              <div class="relative">
+                <input type="file" id="file-input" class="hidden" multiple>
+                <button onclick="document.getElementById('file-input').click()" class="bg-brand-600 hover:bg-brand-500 text-white px-4 py-1.5 rounded-lg text-sm font-medium transition-colors shadow-sm focus:ring-2 focus:ring-brand-500 outline-none flex items-center gap-2">
+                  <i class="fa-solid fa-cloud-arrow-up"></i> Upload Files
+                </button>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Breadcrumb -->
+          <div id="breadcrumb-container" class="px-6 py-2 bg-white border-b border-gray-100 flex items-center gap-2 text-sm text-gray-600 overflow-x-auto whitespace-nowrap"></div>
+          
+          <!-- Upload Progress -->
+          <div id="upload-progress-container" class="hidden px-6 py-3 bg-blue-50 border-b border-blue-100">
+            <div class="flex justify-between text-sm text-blue-800 mb-1">
+              <span id="upload-filename" class="font-medium truncate max-w-xs">Uploading...</span>
+              <span id="upload-percentage" class="font-bold">0%</span>
+            </div>
+            <div class="w-full bg-blue-200 rounded-full h-2">
+              <div id="upload-progress-bar" class="bg-blue-600 h-2 rounded-full transition-all" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <!-- Files List -->
+          <div class="flex-1 overflow-y-auto p-4 bg-gray-50/30 relative">
+            <div id="files-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+              <div class="col-span-full h-32 flex items-center justify-center text-gray-400">
+                <i class="fa-solid fa-spinner fa-spin mr-2"></i> Loading files...
+              </div>
+            </div>
+            
+            <div id="empty-files-state" class="hidden h-64 flex-col items-center justify-center text-gray-400">
+              <i class="fa-regular fa-folder-open text-5xl mb-3 text-gray-300"></i>
+              <p class="text-lg font-medium text-gray-500">No files found</p>
+              <p class="text-sm">Upload some files to see them here.</p>
+              <button onclick="document.getElementById('file-input').click()" class="mt-4 text-brand-600 hover:text-brand-700 font-medium text-sm flex items-center gap-1">
+                Upload your first file <i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <!-- Admin Modal -->
+  <div id="admin-modal" class="hidden fixed inset-0 bg-gray-900/50 backdrop-blur-sm z-50 flex items-center justify-center">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-4xl max-h-[80vh] flex flex-col overflow-hidden m-4">
+      <div class="px-6 py-4 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+        <h2 class="text-xl font-bold text-gray-800"><i class="fa-solid fa-network-wired text-brand-500 mr-2"></i> Pod Administration</h2>
+        <div class="text-sm text-gray-500 mr-4 ml-auto">Total Pods: <span id="admin-pod-count" class="font-bold text-brand-600">0</span></div>
+        <button id="close-admin-btn" class="text-gray-400 hover:text-gray-600 text-xl"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="p-6 flex-1 overflow-y-auto bg-gray-50">
+        <div class="bg-white border border-gray-200 rounded-xl overflow-hidden shadow-sm">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-gray-100 text-gray-600 uppercase text-xs border-b border-gray-200">
+              <tr>
+                <th class="px-6 py-3 font-medium">Pod Name</th>
+                <th class="px-6 py-3 font-medium">Password</th>
+                <th class="px-6 py-3 font-medium">Created On</th>
+                <th class="px-6 py-3 font-medium text-right">Delete Pod & Storage</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body" class="divide-y divide-gray-100 bg-white">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
