@@ -8,6 +8,12 @@ Instead of buying expensive NAS hardware or tinkering with ESP32 boards, this pr
 
 ---
 
+## Research Poster
+
+![StorageHub NAS Research Poster](poster.png)
+
+---
+
 ## 🧠 Why Recycle a Laptop?
 
 | Need | ESP32 / Pi | Old Laptop ✅ |
